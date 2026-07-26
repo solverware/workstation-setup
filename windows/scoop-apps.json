@@ -4,8 +4,8 @@
   "apps": [
     { "name": "git",     "bucket": "main",   "installed": true },
     { "name": "7zip",    "bucket": "main",   "installed": true },
-    { "name": "ripgrep", "bucket": "main",   "installed": false },
-    { "name": "jq",      "bucket": "main",   "installed": false },
+    { "name": "ripgrep", "bucket": "main",   "installed": true },
+    { "name": "jq",      "bucket": "main",   "installed": true },
     { "name": "quarto",  "bucket": "extras", "installed": true },
     { "name": "hugo-extended",  "bucket": "main", "installed": true },
     { "name": "imagemagick",  "bucket": "main", "installed": true },
@@ -16,7 +16,7 @@
     { "name": "innounp",  "bucket": "main", "installed": true },
     { "name": "everything-alpha",  "bucket": "main", "installed": true },
     { "name": "claude-code",  "bucket": "main", "installed": true },
-    { "name": "ripgrep",  "bucket": "main", "installed": true },
-    { "name": "jq",  "bucket": "main", "installed": true }
+    { "name": "dark",  "bucket": "extras", "installed": true },
+    { "name": "ghostscript",  "bucket": "extras", "installed": true }
   ]
 }

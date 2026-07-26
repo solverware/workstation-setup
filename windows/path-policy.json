@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "description": "Source of truth for this machine's PATH. Edit this file, then run Build-CleanPath.ps1 to preview or apply. Never hand-edit PATH in System Properties again.",
+
+  "migrationNotes": [
+    "Second pass (2026-07-25), built from Build-CleanPath.ps1's full ORPHANS diff rather than just Find-PathIssues.ps1's issue list - this is now a much more complete picture of the real machine.",
+    "JAVA_HOME previously pointed at a placeholder path (C:\\Java\\jdk-21) that never existed - fixed to the real, most-recent installed JDK (Eclipse Adoptium 21.0.7.6). See installedJdks below for the other two available JDKs and how to switch.",
+    "SQL Server consolidated to version 170 (2022) only, per your call - versions 110/120/130/140/150 are kept as disabled/legacy entries for reference, not on PATH.",
+    "Acronis entries re-enabled (VirtualFile/FileProtector/SnapAPI) - confirmed still used for backups. Fixed from the undefined %PF86% to %ProgramFiles(x86)%.",
+    "Newly confirmed live, real tools added and enabled: Git, Go, Ruby, Strawberry Perl, Tailscale, TortoiseSVN, and Embarcadero RAD Studio 37 (Delphi).",
+    "Entries that existed in BOTH System and User PATH (Windows core dirs, dotnet, nodejs, SQL 150 tools) are kept in System PATH only. Applying this policy will remove the redundant copies from User PATH - that's intentional, not data loss.",
+    "Still open: two Scoop-installed Python entries (apps\\python\\current and \\Scripts) were found directly on User PATH outside of scoop\\shims. Left disabled below pending your confirmation - see notes on those entries.",
+    "PF86 never existed as an env var on this machine - the real ones are PF (Program Files) and PFX (Program Files x86). Once this policy is applied and confirmed working, delete the unused PF/PFX vars from System Properties."
+  ],
+
+  "envVars": {
+    "notes": "Set these once with setx or System Properties, then reference them below. Keeps the policy portable across machines with different drive letters/usernames.",
+    "system": {
+      "JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.7.6-hotspot",
+      "_comment_javaHome": "Most recent installed JDK, per your preference. To switch, copy a path from installedJdks below into this value and open a new terminal - do not add multiple JDK bins to PATH directly."
+    },
+    "user": {}
+  },
+
+  "installedJdks": [
+    { "name": "Eclipse Adoptium 21.0.7.6 (currently active)", "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.7.6-hotspot" },
+    { "name": "Eclipse Adoptium 17.0.16.8",                    "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.16.8-hotspot" },
+    { "name": "Microsoft Build of OpenJDK 11.0.12.7",          "path": "C:\\Program Files\\Microsoft\\jdk-11.0.12.7-hotspot" }
+  ],
+
+  "systemPath": {
+    "scopeNotes": "Windows components + machine-wide installs only. Anything here affects every user and every elevated process. Program Files installs belong here, not in User PATH.",
+    "entries": [
+      { "category": "windows",    "name": "System32",                     "path": "%SystemRoot%\\system32",                                              "enabled": true,  "notes": "Core OS binaries. Never remove." },
+      { "category": "windows",    "name": "Windows root",                 "path": "%SystemRoot%",                                                        "enabled": true,  "notes": "Never remove." },
+      { "category": "windows",    "name": "System32\\Wbem",               "path": "%SystemRoot%\\System32\\Wbem",                                        "enabled": true,  "notes": "WMI tools. Never remove." },
+      { "category": "windows",    "name": "WindowsPowerShell v1",         "path": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\",                   "enabled": true,  "notes": "Built-in Windows PowerShell 5.1." },
+      { "category": "windows",    "name": "OpenSSH",                      "path": "%SystemRoot%\\System32\\OpenSSH\\",                                   "enabled": true,  "notes": "Only if Windows OpenSSH client/server feature is installed." },
+      { "category": "powershell", "name": "PowerShell 7 (pwsh)",          "path": "C:\\Program Files\\PowerShell\\7\\",                                  "enabled": true,  "notes": "Confirmed present." },
+      { "category": "dotnet",     "name": ".NET SDK/Runtime",             "path": "C:\\Program Files\\dotnet\\",                                         "enabled": true,  "notes": "Confirmed present. Also existed in User PATH - dropped from there, kept here only." },
+      { "category": "nodejs",     "name": "Node.js",                     "path": "C:\\Program Files\\nodejs\\",                                          "enabled": true,  "notes": "Confirmed present. Also existed in User PATH - dropped from there, kept here only." },
+      { "category": "git",        "name": "Git",                          "path": "C:\\Program Files\\Git\\cmd",                                         "enabled": true,  "notes": "Confirmed live." },
+      { "category": "go",         "name": "Go",                           "path": "C:\\Program Files\\Go\\bin",                                          "enabled": true,  "notes": "Confirmed live." },
+
+      { "category": "sql-server", "name": "SQL Server 170 Tools (x64)",        "path": "C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\",                       "enabled": true, "notes": "SQL Server 2022 - now the primary version, per your call." },
+      { "category": "sql-server", "name": "SQL Server ODBC 170 Client SDK (x86)","path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\",   "enabled": true, "notes": "Confirmed live." },
+      { "category": "sql-server", "name": "SQL Server ODBC 170 Client SDK (x64)","path": "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\",       "enabled": true, "notes": "Confirmed live." },
+
+      { "category": "ide", "name": "RAD Studio 37 (Delphi) bin",       "path": "%ProgramFiles(x86)%\\Embarcadero\\Studio\\37.0\\bin",                    "enabled": true, "notes": "Confirmed live install." },
+      { "category": "ide", "name": "RAD Studio 37 (Delphi) bin64",     "path": "%ProgramFiles(x86)%\\Embarcadero\\Studio\\37.0\\bin64",                  "enabled": true, "notes": "Confirmed live install." },
+      { "category": "ide", "name": "RAD Studio 37 Bpl (Public)",       "path": "C:\\Users\\Public\\Documents\\Embarcadero\\Studio\\37.0\\Bpl",           "enabled": true, "notes": "Shared runtime packages, machine-wide." },
+      { "category": "ide", "name": "RAD Studio 37 Bpl Win64 (Public)", "path": "C:\\Users\\Public\\Documents\\Embarcadero\\Studio\\37.0\\Bpl\\Win64",     "enabled": true, "notes": "Shared runtime packages, machine-wide." },
+      { "category": "ide", "name": "Raize CS5 Deploy (Delphi)",        "path": "%ProgramFiles(x86)%\\Raize\\CS5\\Deploy\\Win32",                          "enabled": true, "notes": "Confirmed exists on disk. Was written as %PF86% (undefined) - fixed." },
+
+      { "category": "ruby", "name": "Ruby 3.2 (x64)",   "path": "C:\\Ruby32-x64\\bin",         "enabled": true, "notes": "Confirmed live." },
+      { "category": "perl", "name": "Strawberry Perl C toolchain", "path": "C:\\Strawberry\\c\\bin",         "enabled": true, "notes": "Confirmed live." },
+      { "category": "perl", "name": "Strawberry Perl site bin",    "path": "C:\\Strawberry\\perl\\site\\bin", "enabled": true, "notes": "Confirmed live." },
+      { "category": "perl", "name": "Strawberry Perl bin",         "path": "C:\\Strawberry\\perl\\bin",       "enabled": true, "notes": "Confirmed live." },
+
+      { "category": "backup", "name": "Acronis VirtualFile",     "path": "%ProgramFiles(x86)%\\Common Files\\Acronis\\VirtualFile\\",   "enabled": true, "notes": "Confirmed still used for backups. Fixed from undefined %PF86%." },
+      { "category": "backup", "name": "Acronis VirtualFile64",   "path": "%ProgramFiles(x86)%\\Common Files\\Acronis\\VirtualFile64\\", "enabled": true, "notes": "Same as above." },
+      { "category": "backup", "name": "Acronis FileProtector",   "path": "%ProgramFiles(x86)%\\Common Files\\Acronis\\FileProtector\\", "enabled": true, "notes": "Same as above." },
+      { "category": "backup", "name": "Acronis FileProtector64", "path": "%ProgramFiles(x86)%\\Common Files\\Acronis\\FileProtector64\\","enabled": true, "notes": "Same as above." },
+      { "category": "backup", "name": "Acronis SnapAPI",         "path": "%ProgramFiles(x86)%\\Common Files\\Acronis\\SnapAPI\\",       "enabled": true, "notes": "Same as above." },
+
+      { "category": "networking", "name": "Tailscale",   "path": "C:\\Program Files\\Tailscale",       "enabled": true, "notes": "Confirmed live." },
+      { "category": "svn",        "name": "TortoiseSVN", "path": "C:\\Program Files\\TortoiseSVN\\bin", "enabled": true, "notes": "Confirmed live." },
+
+      { "category": "drivers", "name": "Example: GPU vendor CLI", "path": "C:\\Program Files\\NVIDIA Corporation\\NVSMI\\", "enabled": false, "notes": "Template only. Enable per-machine as needed; delete if you don't have this." },
+
+      { "category": "legacy", "name": "ImageMagick 7.1.1-Q16-HDRI",           "path": "C:\\Program Files\\ImageMagick-7.1.1-Q16-HDRI",                                     "enabled": false, "notes": "Folder not found in the original scan. Either uninstalled or upgraded to a newer version folder - drop unless you find the current one." },
+      { "category": "legacy", "name": "Oracle Java javapath (x86)",           "path": "%ProgramFiles(x86)%\\Common Files\\Oracle\\Java\\javapath",                         "enabled": false, "notes": "Oracle's legacy self-managed JRE PATH shim. Not needed - using JAVA_HOME/JDKs directly." },
+      { "category": "legacy", "name": "Oracle Java javapath (typo'd)",        "path": "C:\\ProgramData\\Oracle\\Java\\javapath",                                           "enabled": false, "notes": "Original entry was literally 'C:\\Program Data\\...' (with a space) - a baked-in typo. Duplicates the entry above regardless. Drop." },
+      { "category": "legacy", "name": "CollabNet",                            "path": "%ProgramFiles(x86)%\\CollabNet",                                                    "enabled": false, "notes": "Old Subversion client suite - superseded by TortoiseSVN above. Drop." },
+      { "category": "legacy", "name": "010 Editor v3",                       "path": "%ProgramFiles(x86)%\\010 Editor v3",                                                "enabled": false, "notes": "Drop, per your call. If you start using 010 Editor again, re-add with the current version's actual folder name." },
+      { "category": "legacy", "name": "DevExpress VC",                       "path": "%ProgramFiles(x86)%\\DevExpress VC",                                                "enabled": false, "notes": "Drop, per your call." },
+      { "category": "legacy", "name": "Windows Performance Toolkit",          "path": "%ProgramFiles(x86)%\\Windows Kits\\10\\Windows Performance Toolkit\\",             "enabled": false, "notes": "wpr/wpa/xperf. Re-enable if you start using these regularly." },
+
+      { "category": "legacy", "name": "SQL Server 150 Tools (x64)",           "path": "C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\",                       "enabled": false, "notes": "Superseded by 170. Kept for reference in case something still depends on it." },
+      { "category": "legacy", "name": "SQL Server 150 Tools (x86)",           "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\150\\Tools\\Binn\\",                     "enabled": false, "notes": "Same as above." },
+      { "category": "legacy", "name": "SQL Server 150 DTS (x86)",             "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\150\\DTS\\Binn\\",                       "enabled": false, "notes": "Same as above." },
+      { "category": "legacy", "name": "SQL Server 150 DTS (x64)",             "path": "C:\\Program Files\\Microsoft SQL Server\\150\\DTS\\Binn\\",                         "enabled": false, "notes": "Same as above." },
+      { "category": "legacy", "name": "SQL Server 140 Tools (x86)",           "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\140\\Tools\\Binn\\",                     "enabled": false, "notes": "Legacy version. Drop unless something specific still needs it." },
+      { "category": "legacy", "name": "SQL Server 140 DTS (x86)",             "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\140\\DTS\\Binn\\",                       "enabled": false, "notes": "Same as above." },
+      { "category": "legacy", "name": "SQL Server 140 Management Studio",     "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\140\\Tools\\Binn\\ManagementStudio\\",   "enabled": false, "notes": "Pre-2016 bundled SSMS location - modern SSMS is standalone. Safe to drop." },
+      { "category": "legacy", "name": "SQL Server 130 Tools (x64)",           "path": "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\",                       "enabled": false, "notes": "Legacy version (SQL 2016). Drop unless still needed." },
+      { "category": "legacy", "name": "SQL Server ODBC 130 Client SDK",       "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\Client SDK\\ODBC\\130\\Tools\\Binn\\",   "enabled": false, "notes": "Legacy version. Drop unless still needed." },
+      { "category": "legacy", "name": "SQL Server 120 Tools (x86)",           "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\120\\Tools\\Binn\\",                     "enabled": false, "notes": "Legacy version (SQL 2014). Drop unless still needed." },
+      { "category": "legacy", "name": "SQL Server 120 Tools (x64)",           "path": "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\",                       "enabled": false, "notes": "Same as above." },
+      { "category": "legacy", "name": "SQL Server 120 DTS (x64)",             "path": "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\",                         "enabled": false, "notes": "Same as above." },
+      { "category": "legacy", "name": "SQL Server 120 DTS (x86)",             "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\120\\DTS\\Binn\\",                       "enabled": false, "notes": "Same as above." },
+      { "category": "legacy", "name": "SQL Server 120 Management Studio",     "path": "%ProgramFiles(x86)%\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\",   "enabled": false, "notes": "Same as above." },
+      { "category": "legacy", "name": "SQL Server ODBC 110 Client SDK",       "path": "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\",     "enabled": false, "notes": "Legacy version (SQL 2012). Drop unless still needed." },
+      { "category": "legacy", "name": "SQL Server root (bare)",               "path": "C:\\Program Files\\Microsoft SQL Server",                                           "enabled": false, "notes": "Bare install root, not a tools folder - does nothing useful on PATH by itself. Drop." }
+    ]
+  },
+
+  "userPath": {
+    "scopeNotes": "Your developer tools and Scoop shims - things genuinely per-user, not Program Files installs. Order matters: Scoop first so scoop-managed tools intentionally shadow anything else with the same name.",
+    "entries": [
+      { "category": "scoop",        "name": "Scoop shims",       "path": "%USERPROFILE%\\scoop\\shims",                                          "enabled": true, "notes": "Keep first in User PATH. See scoop-apps.json." },
+      { "category": "local",        "name": "Local bin",         "path": "C:\\Local\\bin",                                                       "enabled": true, "notes": "Doesn't exist yet - create the folder (mkdir C:\\Local\\bin) before or after applying; a missing dir here won't break anything, it just won't do anything until it exists." },
+      { "category": "jdk",          "name": "Active JDK bin",    "path": "%JAVA_HOME%\\bin",                                                     "enabled": true, "notes": "Now points at the real Adoptium 21 install. Do NOT add other JDKs' bin dirs here - switch JAVA_HOME instead (see installedJdks)." },
+      { "category": "dotnet-tools", "name": ".NET global tools", "path": "%USERPROFILE%\\.dotnet\\tools",                                        "enabled": true, "notes": "Populated by 'dotnet tool install --global'." },
+      { "category": "ide",          "name": "VS Code bin",       "path": "%USERPROFILE%\\AppData\\Local\\Programs\\Microsoft VS Code\\bin",     "enabled": true, "notes": "Confirmed present. Correctly user-scoped since VS Code installs per-user under AppData." },
+
+      { "category": "scoop", "name": "Scoop Python (current)",          "path": "%USERPROFILE%\\scoop\\apps\\python\\current",         "enabled": false, "notes": "Found live on User PATH outside scoop\\shims. Normally redundant - scoop\\shims already exposes python.exe/pip.exe. Leave disabled unless you find something breaks without it." },
+      { "category": "scoop", "name": "Scoop Python Scripts (current)",  "path": "%USERPROFILE%\\scoop\\apps\\python\\current\\Scripts", "enabled": false, "notes": "Same as above - only needed if you run pip-installed console scripts directly (not via shims). Confirm before enabling; likely safe to leave off." }
+    ]
+  }
+}

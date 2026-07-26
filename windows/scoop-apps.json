@@ -1,0 +1,10 @@
+{
+  "description": "Apps that should be installed/managed via Scoop on this machine, not manually. Run 'scoop install <name>' for anything missing; run 'Compare-ScoopApps.ps1' (optional, not included) to audit drift.",
+  "buckets": ["main", "extras", "versions"],
+  "apps": [
+    { "name": "git",     "bucket": "main",   "installed": true },
+    { "name": "7zip",    "bucket": "main",   "installed": true },
+    { "name": "ripgrep", "bucket": "main",   "installed": false },
+    { "name": "jq",      "bucket": "main",   "installed": false }
+  ]
+}

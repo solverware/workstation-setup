@@ -5,6 +5,7 @@ Files:
 - `scoop-apps.json` - list of apps that should be Scoop-managed.
 - `Find-PathIssues.ps1` - read-only scan of your *current* live PATH (dupes, blanks, missing dirs).
 - `Build-CleanPath.ps1` - builds PATH from `path-policy.json`, diffs against live PATH, applies with `-Apply`.
+- `Compare-ScoopApps.ps1` - diffs `scoop-apps.json` against what's actually installed under `scoop\apps`.
 
 ## Workflow
 
@@ -24,6 +25,12 @@ Files:
 The dry run's "ORPHANS" section (step 3) will also catch anything you missed - that's its main job.
 
 Re-run steps 3-5 any time you install something new - add the entry to the JSON first, don't hand-edit PATH in System Properties again.
+
+## Scoop apps
+
+`scoop-apps.json` is a declaration of what should be Scoop-managed, not an automatic record - keep it current by hand as you install things: add a `{ "name": ..., "bucket": ..., "installed": true }` entry whenever `scoop install` something new.
+
+Run `.\Compare-ScoopApps.ps1` any time to check that reality matches: it flags apps declared but not actually installed (`MISSING`), apps installed but still marked `false` in the JSON (`NOW HERE`), and apps installed via Scoop that were never declared at all (`Untracked`). Add `-UpdateJson` to have it fix up the `installed` flags for apps already in the file - it won't auto-add untracked apps, since deciding whether those belong in the policy is your call.
 
 ## Multiple JDKs
 

@@ -1,10 +1,22 @@
 {
-  "description": "Apps that should be installed/managed via Scoop on this machine, not manually. Run 'scoop install <name>' for anything missing; run 'Compare-ScoopApps.ps1' (optional, not included) to audit drift.",
+  "description": "Apps that should be installed/managed via Scoop on this machine, not manually. Run 'scoop install <name>' for anything missing; run 'Compare-ScoopApps.ps1' to audit drift between this file and what's actually installed.",
   "buckets": ["main", "extras", "versions"],
   "apps": [
     { "name": "git",     "bucket": "main",   "installed": true },
     { "name": "7zip",    "bucket": "main",   "installed": true },
     { "name": "ripgrep", "bucket": "main",   "installed": false },
-    { "name": "jq",      "bucket": "main",   "installed": false }
+    { "name": "jq",      "bucket": "main",   "installed": false },
+    { "name": "quarto",  "bucket": "extras", "installed": true },
+    { "name": "hugo-extended",  "bucket": "main", "installed": true },
+    { "name": "imagemagick",  "bucket": "main", "installed": true },
+    { "name": "latex",  "bucket": "main", "installed": true },
+    { "name": "pandoc",  "bucket": "main", "installed": true },
+    { "name": "python",  "bucket": "main", "installed": true },
+    { "name": "typst",  "bucket": "main", "installed": true },
+    { "name": "innounp",  "bucket": "main", "installed": true },
+    { "name": "everything-alpha",  "bucket": "main", "installed": true },
+    { "name": "claude-code",  "bucket": "main", "installed": true },
+    { "name": "ripgrep",  "bucket": "main", "installed": true },
+    { "name": "jq",  "bucket": "main", "installed": true }
   ]
 }

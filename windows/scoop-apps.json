@@ -17,6 +17,7 @@
     { "name": "everything-alpha",  "bucket": "main", "installed": true },
     { "name": "claude-code",  "bucket": "main", "installed": true },
     { "name": "dark",  "bucket": "extras", "installed": true },
-    { "name": "ghostscript",  "bucket": "extras", "installed": true }
+    { "name": "ghostscript",  "bucket": "extras", "installed": true },
+    { "name": "typora",  "bucket": "extras", "installed": true }
   ]
 }
